@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Step Energy: where AI could take manual work off</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5fa; --card:#ffffff; --ink:#1c2040; --muted:#5b6080; --line:#e5e3ee;
+  --ultra:#3b4cca; --ultra-soft:#eef0fc; --rose:#d9a5b3; --rose-soft:#fbf1f4; --rose-ink:#9b5468;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.5;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 40px 0}
+.eyebrow{display:flex;justify-content:space-between;gap:16px;font-size:13px;font-weight:600;color:var(--muted);
+  letter-spacing:.02em;text-transform:uppercase;margin-bottom:14px}
+.eyebrow b{color:var(--ultra)}
+h1{font-size:40px;line-height:1.12;font-weight:800;letter-spacing:-.02em;max-width:1100px}
+h1 .co{color:var(--ultra)}
+.sub{margin-top:10px;color:var(--muted);font-size:16px}
+.hero{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;
+  background:var(--ultra);color:#fff;border-radius:20px;padding:26px 32px}
+.hero .n{font-size:96px;line-height:.95;font-weight:800;letter-spacing:-.04em}
+.hero .t{font-size:24px;line-height:1.25;font-weight:700}
+.hero .b{margin-top:6px;font-size:14px;opacity:.8}
+.hero .note{margin-top:10px;font-size:15px;line-height:1.45;padding-left:12px;border-left:3px solid var(--rose)}
+.pains{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;display:flex;flex-direction:column}
+.pain .head{display:flex;align-items:baseline;gap:8px}
+.pain .big{font-size:40px;font-weight:800;color:var(--ultra);letter-spacing:-.03em;line-height:1}
+.pain .small{font-size:14px;color:var(--muted);font-weight:600}
+.pain .rank{margin-left:auto;font-size:12px;font-weight:700;color:var(--rose-ink);background:var(--rose-soft);border-radius:99px;padding:3px 9px}
+.pain h3{margin-top:10px;font-size:17px;line-height:1.3;font-weight:700;min-height:44px}
+.pain .note{margin-top:6px;font-size:13px;color:var(--rose-ink);font-weight:600}
+.q{margin-top:12px;font-size:14.5px;line-height:1.45;color:#33375a;background:var(--rose-soft);border-left:3px solid var(--rose);
+  border-radius:0 10px 10px 0;padding:9px 12px;overflow-wrap:anywhere}
+.q::before{content:"«"}.q::after{content:"»"}
+.more{margin-top:14px;font-size:14px;color:var(--muted)}
+section{margin-top:52px}
+h2{font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.lead{margin-top:10px;color:var(--muted);max-width:820px}
+.agents{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.agent{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ultra);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.agent h3{font-size:18px;font-weight:800;line-height:1.3}
+.agent ol{list-style:none;margin-top:12px;flex:1}
+.agent li{position:relative;padding:0 0 10px 22px;font-size:15px;line-height:1.4}
+.agent li::before{content:"";position:absolute;left:4px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--ultra)}
+.agent li:not(:last-child)::after{content:"";position:absolute;left:7.5px;top:17px;bottom:-1px;width:1px;background:var(--rose)}
+.agent li:first-child{font-weight:700}
+.closes{margin-top:8px;font-size:13px;font-weight:600;color:var(--ultra);background:var(--ultra-soft);border-radius:10px;padding:8px 10px}
+.notai{margin-top:16px;font-size:14.5px;color:var(--muted);padding:12px 16px;border:1px dashed var(--rose);border-radius:12px;background:#fff}
+.notai b{color:var(--ink)}
+.method{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:16px}
+.method p{font-size:14.5px;color:#3f4363}
+.method p+p{margin-top:8px}
+.method .open{margin-top:12px;font-weight:700;color:var(--ink)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 36px;font-size:15px;color:var(--muted)}
+footer b{color:var(--ink)}
+footer a{color:var(--ultra);font-weight:700;text-decoration:none}
+@media (max-width:980px){
+  .pains,.agents{grid-template-columns:1fr}
+  .pain h3{min-height:0}
+}
+@media (max-width:640px){
+  .wrap{padding:22px 16px 0}
+  .eyebrow{flex-direction:column;gap:2px;font-size:12px}
+  h1{font-size:27px}
+  .sub{font-size:14px}
+  .hero{grid-template-columns:1fr;gap:6px;padding:20px;border-radius:16px}
+  .hero .n{font-size:64px}
+  .hero .t{font-size:19px}
+  h2{font-size:23px}
+  section{margin-top:40px}
+  .pain,.agent,.method{padding:16px}
+}
+
+.facts{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+.facts li{margin:0 0 8px 18px;font-size:15.5px} .facts .src{color:var(--muted);font-size:13px} .facts a{color:var(--ultra)}
+.idx{font-size:12px;font-weight:700;color:var(--rose-ink);text-transform:uppercase;margin-bottom:6px}
+.first{margin-top:16px;background:var(--ultra-soft);border-radius:14px;padding:14px 18px;font-size:15px}
+</style><script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110258557', 'ym');
+ym(110258557, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script></head><body><div class="wrap">
+<header>
+  <div class="eyebrow"><span>Company brief</span><span><b>Step Energy</b> · November 2026</span></div>
+  <h1>Step Energy: where AI could take manual work off</h1>
+  <p class="sub">Beka T., Co-Founder &amp; COO</p>
+</header>
+<div class="hero" style="grid-template-columns:1fr"><div><div class="t">Your site already turns a power bill into a project cost. AI can turn it into a ready quote</div>
+  <div class="note">I looked at the Step Energy site, the blog and a recent interview. The calculator already gives people a first estimate, and usually the speed of the first real quote decides who signs. Looks like this is where an assistant saves the most hours.</div></div></div>
+<section><h2>What I looked at</h2><ul class="facts"><li>The site calculator: &quot;Use our calculator to discover the required system capacity, cost and other details you need.&quot; It asks for the monthly bill in GEL and returns required area and project cost in $ <span class="src">· <a href="https://stepenergy.ge/en/" target="_blank" rel="noopener">stepenergy.ge, home page</a>, 02.12.2026</span></li><li>Installed Capacity: 54 MW, Designed Capacity: 470 MW <span class="src">· <a href="https://stepenergy.ge/en/" target="_blank" rel="noopener">stepenergy.ge, home page</a>, 02.12.2026</span></li><li>Services: Solar Panel Installation, Energy Storage System Installation, Installation of an Electric Vehicle Charger, Energy Audit and Energy Efficiency <span class="src">· <a href="https://stepenergy.ge/en/" target="_blank" rel="noopener">stepenergy.ge, home page</a>, 02.12.2026</span></li><li>Co-founder Beka Tsetsadze: own field team of up to 100 people, which the company plans to grow <span class="src">· <a href="https://www.entrepreneur.com/ka/zrdis-strategiebi/mzis-energia-rogorts/505036" target="_blank" rel="noopener">Entrepreneur Georgia, interview</a>, 21.07.2026</span></li><li>Blog post &quot;Solar panel prices: what solar panels cost in Georgia&quot; <span class="src">· <a href="https://stepenergy.ge/blog/" target="_blank" rel="noopener">stepenergy.ge, blog</a>, 27.07.2025</span></li></ul></section>
+<section><h2>Where AI could take manual work off</h2><div class="agents"><article class="agent"><div class="idx">idea 1</div><h3>From calculator result to a full quote in minutes</h3><ol><li>A client leaves a request: monthly bill, address, roof or land, individual or company</li><li>AI sizes the system, picks panels, inverter and storage from your price list and drafts the quote</li><li>The manager gets a ready quote with equipment list and price to check</li><li>The client gets a real quote the same day, not an estimate</li></ol><div class="closes">Takes off: manual sizing and quote assembly for rooftop and commercial requests</div></article><article class="agent"><div class="idx">idea 2</div><h3>Sorting incoming requests</h3><ol><li>Emails and messages that come in after the calculator</li><li>AI pulls out the bill, location and client type and asks the missing questions</li><li>The team sees a clean list: who is ready for a quote, who needs a site visit</li><li>Fewer requests get lost or wait for an answer</li></ol><div class="closes">Takes off: reading and re-asking the same questions by hand</div></article><article class="agent"><div class="idx">idea 3</div><h3>Energy audit report draft</h3><ol><li>Consumption data and notes from a site visit</li><li>AI drafts the audit report with savings and payback in your format</li><li>The engineer edits a draft instead of writing from zero</li><li>Audit reports go out faster</li></ol><div class="closes">Takes off: looks like manual report writing for energy audits</div></article></div>
+  <p class="first"><b>Where to start:</b> Send 3-5 past requests with the quotes you made for them. In 2 days I will build quotes with the assistant so you can compare. Takes one week in total</p><p class="notai"><b>What AI won't fix.</b> Large utility-scale stations are built through investor talks and engineering design. AI will not replace the site survey or the engineer who signs the design</p></section>
+<section><h2>How this brief was made</h2><div class="method"><p>Public sources only: stepenergy.ge, its blog and an Entrepreneur Georgia interview. No internal data</p></div></section>
+<footer>Prepared by <b>Nika Shtefan</b> · AI automation for business · Telegram <a href="https://t.me/kvazarchik">@kvazarchik</a> · <a href="https://nikashtefan.github.io/en.html" target="_blank" rel="noopener">Website and cases →</a></footer>
+</div></body></html>
