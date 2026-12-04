@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Supta.ge (JSC AID Group): where AI could take manual work off</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5fa; --card:#ffffff; --ink:#1c2040; --muted:#5b6080; --line:#e5e3ee;
+  --ultra:#3b4cca; --ultra-soft:#eef0fc; --rose:#d9a5b3; --rose-soft:#fbf1f4; --rose-ink:#9b5468;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.5;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 40px 0}
+.eyebrow{display:flex;justify-content:space-between;gap:16px;font-size:13px;font-weight:600;color:var(--muted);
+  letter-spacing:.02em;text-transform:uppercase;margin-bottom:14px}
+.eyebrow b{color:var(--ultra)}
+h1{font-size:40px;line-height:1.12;font-weight:800;letter-spacing:-.02em;max-width:1100px}
+h1 .co{color:var(--ultra)}
+.sub{margin-top:10px;color:var(--muted);font-size:16px}
+.hero{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;
+  background:var(--ultra);color:#fff;border-radius:20px;padding:26px 32px}
+.hero .n{font-size:96px;line-height:.95;font-weight:800;letter-spacing:-.04em}
+.hero .t{font-size:24px;line-height:1.25;font-weight:700}
+.hero .b{margin-top:6px;font-size:14px;opacity:.8}
+.hero .note{margin-top:10px;font-size:15px;line-height:1.45;padding-left:12px;border-left:3px solid var(--rose)}
+.pains{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;display:flex;flex-direction:column}
+.pain .head{display:flex;align-items:baseline;gap:8px}
+.pain .big{font-size:40px;font-weight:800;color:var(--ultra);letter-spacing:-.03em;line-height:1}
+.pain .small{font-size:14px;color:var(--muted);font-weight:600}
+.pain .rank{margin-left:auto;font-size:12px;font-weight:700;color:var(--rose-ink);background:var(--rose-soft);border-radius:99px;padding:3px 9px}
+.pain h3{margin-top:10px;font-size:17px;line-height:1.3;font-weight:700;min-height:44px}
+.pain .note{margin-top:6px;font-size:13px;color:var(--rose-ink);font-weight:600}
+.q{margin-top:12px;font-size:14.5px;line-height:1.45;color:#33375a;background:var(--rose-soft);border-left:3px solid var(--rose);
+  border-radius:0 10px 10px 0;padding:9px 12px;overflow-wrap:anywhere}
+.q::before{content:"«"}.q::after{content:"»"}
+.more{margin-top:14px;font-size:14px;color:var(--muted)}
+section{margin-top:52px}
+h2{font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.lead{margin-top:10px;color:var(--muted);max-width:820px}
+.agents{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.agent{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ultra);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.agent h3{font-size:18px;font-weight:800;line-height:1.3}
+.agent ol{list-style:none;margin-top:12px;flex:1}
+.agent li{position:relative;padding:0 0 10px 22px;font-size:15px;line-height:1.4}
+.agent li::before{content:"";position:absolute;left:4px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--ultra)}
+.agent li:not(:last-child)::after{content:"";position:absolute;left:7.5px;top:17px;bottom:-1px;width:1px;background:var(--rose)}
+.agent li:first-child{font-weight:700}
+.closes{margin-top:8px;font-size:13px;font-weight:600;color:var(--ultra);background:var(--ultra-soft);border-radius:10px;padding:8px 10px}
+.notai{margin-top:16px;font-size:14.5px;color:var(--muted);padding:12px 16px;border:1px dashed var(--rose);border-radius:12px;background:#fff}
+.notai b{color:var(--ink)}
+.method{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:16px}
+.method p{font-size:14.5px;color:#3f4363}
+.method p+p{margin-top:8px}
+.method .open{margin-top:12px;font-weight:700;color:var(--ink)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 36px;font-size:15px;color:var(--muted)}
+footer b{color:var(--ink)}
+footer a{color:var(--ultra);font-weight:700;text-decoration:none}
+@media (max-width:980px){
+  .pains,.agents{grid-template-columns:1fr}
+  .pain h3{min-height:0}
+}
+@media (max-width:640px){
+  .wrap{padding:22px 16px 0}
+  .eyebrow{flex-direction:column;gap:2px;font-size:12px}
+  h1{font-size:27px}
+  .sub{font-size:14px}
+  .hero{grid-template-columns:1fr;gap:6px;padding:20px;border-radius:16px}
+  .hero .n{font-size:64px}
+  .hero .t{font-size:19px}
+  h2{font-size:23px}
+  section{margin-top:40px}
+  .pain,.agent,.method{padding:16px}
+}
+
+.facts{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+.facts li{margin:0 0 8px 18px;font-size:15.5px} .facts .src{color:var(--muted);font-size:13px} .facts a{color:var(--ultra)}
+.idx{font-size:12px;font-weight:700;color:var(--rose-ink);text-transform:uppercase;margin-bottom:6px}
+.first{margin-top:16px;background:var(--ultra-soft);border-radius:14px;padding:14px 18px;font-size:15px}
+</style><script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110258557', 'ym');
+ym(110258557, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script></head><body><div class="wrap">
+<header>
+  <div class="eyebrow"><span>Company brief</span><span><b>Supta.ge (JSC AID Group)</b> · November 2026</span></div>
+  <h1>Supta.ge (JSC AID Group): where AI could take manual work off</h1>
+  <p class="sub">David Datikashvili, Managing Director</p>
+</header>
+<div class="hero" style="grid-template-columns:1fr"><div><div class="t">Corporate partner requests at Supta.ge can get a draft offer in minutes</div>
+  <div class="note">I looked at the Supta.ge site: the partner page, B2B offers and the About page. Regular buyers send a form with the products they need, volume and order frequency, and the team reviews terms for each one. With 4,500+ registered companies, that review is where an assistant can save the team time.</div></div></div>
+<section><h2>What I looked at</h2><ul class="facts"><li>Corporate Partnership: companies that buy regularly or in larger volumes complete the partner form, describe the products they need, expected volume and order frequency, and Supta.ge reviews a cooperation model tailored to their needs <span class="src">· <a href="https://supta.ge/en/become-a-partner" target="_blank" rel="noopener">supta.ge, Become a Partner</a>, 04.12.2026</span></li><li>Supplier form: manufacturers, importers and wholesalers upload their catalogue or offer and describe pricing and delivery terms; each proposal is reviewed individually <span class="src">· <a href="https://supta.ge/en/become-a-partner" target="_blank" rel="noopener">supta.ge, Become a Partner</a>, 04.12.2026</span></li><li>10,000+ registered users, 4,500+ registered companies, 900+ products in 9 main categories; JSC AID Group started distribution in 2016 and launched Supta.ge in 2018 <span class="src">· <a href="https://supta.ge/en/about-us" target="_blank" rel="noopener">supta.ge, About Us</a>, 04.12.2026</span></li><li>B2B Offers page shows quantity-based prices, e.g. Z CLASSIC 2-layer Z-Folded Napkin: 2.85 ₾, 20+ for 2.5 ₾ <span class="src">· <a href="https://supta.ge/en/b2boffers" target="_blank" rel="noopener">supta.ge, B2B Offers</a>, 04.12.2026</span></li><li>JSC AID Group: Online Retail, 11-50 employees, director David Datikashvili, WEPs signatory since 18 October 2024 <span class="src">· <a href="https://www.weps.org/company/jsc-aid-group" target="_blank" rel="noopener">WEPs, company page</a>, 18.10.2024</span></li></ul></section>
+<section><h2>Where AI could take manual work off</h2><div class="agents"><article class="agent"><div class="idx">idea 1</div><h3>Draft offer for every corporate partner form</h3><ol><li>A partner form comes in: sector, products needed, expected volume, order frequency</li><li>AI matches the products to the Supta.ge catalogue, applies B2B quantity tiers and your terms for that volume</li><li>The manager gets a ready draft offer with items, prices and delivery terms</li><li>The client gets terms the same day, the manager only checks and sends</li></ol><div class="closes">Takes off: manual matching of the request to the catalogue and price tiers, which looks like it is done by hand for each form</div></article><article class="agent"><div class="idx">idea 2</div><h3>First pass on supplier proposals</h3><ol><li>A supplier uploads a catalogue or offer with prices and delivery terms</li><li>AI pulls out products, prices and terms and compares them with what Supta.ge already sells in that category</li><li>The category manager gets a short summary: new or overlapping items, price difference, gaps</li><li>Only promising proposals go to a full review</li></ol><div class="closes">Takes off: reading every supplier catalogue in full before deciding if it is worth a talk</div></article><article class="agent"><div class="idx">idea 3</div><h3>Repeat order suggestions for corporate accounts</h3><ol><li>Order history of a corporate account</li><li>AI spots the usual restock rhythm and what is running out</li><li>The client gets a ready reorder list in the account or by message</li><li>More repeat orders without a manager chasing each client</li></ol><div class="closes">Takes off: manual reminders to regular clients about restocking</div></article></div>
+  <p class="first"><b>Where to start:</b> One week task: a draft offer for corporate partner forms. Send 3–5 past partner requests with the offers you made for them, and in 2 days I will build the same offers with the assistant so you can compare.</p><p class="notai"><b>What AI won't fix.</b> AI will not set your pricing policy or decide which client gets a special discount, that stays with you. It also does not fix delivery or stock: if an item is out of stock, the draft only shows it.</p></section>
+<section><h2>How this brief was made</h2><div class="method"><p>Made from open sources only: supta.ge (Become a Partner, About Us, B2B Offers, blog) and the WEPs company page. No internal data was used.</p></div></section>
+<footer>Prepared by <b>Nika Shtefan</b> · AI automation for business · Telegram <a href="https://t.me/kvazarchik">@kvazarchik</a> · <a href="https://nikashtefan.github.io/en.html" target="_blank" rel="noopener">Website and cases →</a></footer>
+</div></body></html>
