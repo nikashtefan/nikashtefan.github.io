@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MicroBank Crystal: где AI может снять ручную работу</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Sans+Georgian:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5fa; --card:#ffffff; --ink:#1c2040; --muted:#5b6080; --line:#e5e3ee;
+  --ultra:#3b4cca; --ultra-soft:#eef0fc; --rose:#d9a5b3; --rose-soft:#fbf1f4; --rose-ink:#9b5468;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.5;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 40px 0}
+.eyebrow{display:flex;justify-content:space-between;gap:16px;font-size:13px;font-weight:600;color:var(--muted);
+  letter-spacing:.02em;text-transform:uppercase;margin-bottom:14px}
+.eyebrow b{color:var(--ultra)}
+h1{font-size:40px;line-height:1.12;font-weight:800;letter-spacing:-.02em;max-width:1100px}
+h1 .co{color:var(--ultra)}
+.sub{margin-top:10px;color:var(--muted);font-size:16px}
+.hero{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;
+  background:var(--ultra);color:#fff;border-radius:20px;padding:26px 32px}
+.hero .n{font-size:96px;line-height:.95;font-weight:800;letter-spacing:-.04em}
+.hero .t{font-size:24px;line-height:1.25;font-weight:700}
+.hero .b{margin-top:6px;font-size:14px;opacity:.8}
+.hero .note{margin-top:10px;font-size:15px;line-height:1.45;padding-left:12px;border-left:3px solid var(--rose)}
+.pains{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;display:flex;flex-direction:column}
+.pain .head{display:flex;align-items:baseline;gap:8px}
+.pain .big{font-size:40px;font-weight:800;color:var(--ultra);letter-spacing:-.03em;line-height:1}
+.pain .small{font-size:14px;color:var(--muted);font-weight:600}
+.pain .rank{margin-left:auto;font-size:12px;font-weight:700;color:var(--rose-ink);background:var(--rose-soft);border-radius:99px;padding:3px 9px}
+.pain h3{margin-top:10px;font-size:17px;line-height:1.3;font-weight:700;min-height:44px}
+.pain .note{margin-top:6px;font-size:13px;color:var(--rose-ink);font-weight:600}
+.q{margin-top:12px;font-size:14.5px;line-height:1.45;color:#33375a;background:var(--rose-soft);border-left:3px solid var(--rose);
+  border-radius:0 10px 10px 0;padding:9px 12px;overflow-wrap:anywhere}
+.q::before{content:"«"}.q::after{content:"»"}
+.more{margin-top:14px;font-size:14px;color:var(--muted)}
+section{margin-top:52px}
+h2{font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.lead{margin-top:10px;color:var(--muted);max-width:820px}
+.agents{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.agent{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ultra);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.agent h3{font-size:18px;font-weight:800;line-height:1.3}
+.agent ol{list-style:none;margin-top:12px;flex:1}
+.agent li{position:relative;padding:0 0 10px 22px;font-size:15px;line-height:1.4}
+.agent li::before{content:"";position:absolute;left:4px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--ultra)}
+.agent li:not(:last-child)::after{content:"";position:absolute;left:7.5px;top:17px;bottom:-1px;width:1px;background:var(--rose)}
+.agent li:first-child{font-weight:700}
+.closes{margin-top:8px;font-size:13px;font-weight:600;color:var(--ultra);background:var(--ultra-soft);border-radius:10px;padding:8px 10px}
+.notai{margin-top:16px;font-size:14.5px;color:var(--muted);padding:12px 16px;border:1px dashed var(--rose);border-radius:12px;background:#fff}
+.notai b{color:var(--ink)}
+.method{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:16px}
+.method p{font-size:14.5px;color:#3f4363}
+.method p+p{margin-top:8px}
+.method .open{margin-top:12px;font-weight:700;color:var(--ink)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 36px;font-size:15px;color:var(--muted)}
+footer b{color:var(--ink)}
+footer a{color:var(--ultra);font-weight:700;text-decoration:none}
+@media (max-width:980px){
+  .pains,.agents{grid-template-columns:1fr}
+  .pain h3{min-height:0}
+}
+@media (max-width:640px){
+  .wrap{padding:22px 16px 0}
+  .eyebrow{flex-direction:column;gap:2px;font-size:12px}
+  h1{font-size:27px}
+  .sub{font-size:14px}
+  .hero{grid-template-columns:1fr;gap:6px;padding:20px;border-radius:16px}
+  .hero .n{font-size:64px}
+  .hero .t{font-size:19px}
+  h2{font-size:23px}
+  section{margin-top:40px}
+  .pain,.agent,.method{padding:16px}
+}
+
+.facts{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+.facts li{margin:0 0 8px 18px;font-size:15.5px} .facts .src{color:var(--muted);font-size:13px} .facts a{color:var(--ultra)}
+.idx{font-size:12px;font-weight:700;color:var(--rose-ink);text-transform:uppercase;margin-bottom:6px}
+:lang(ka) *{text-transform:none!important} :lang(ka) body,body:lang(ka){font-family:Manrope,"Noto Sans Georgian",sans-serif}
+.first{margin-top:16px;background:var(--ultra-soft);border-radius:14px;padding:14px 18px;font-size:15px}
+</style></head><body><div class="wrap">
+<header>
+  <div class="eyebrow"><span>Разбор компании</span><span><b>MicroBank Crystal</b> · ноябрь 2026</span></div>
+  <h1>MicroBank Crystal: где AI может снять ручную работу</h1>
+  <p class="sub">Илья Ревия, CEO</p>
+</header>
+<div class="hero" style="grid-template-columns:1fr"><div><div class="t">AI-скоринг дает комитету цифру. Заявку на кредит и записку для комитета по-прежнему пишут руками</div>
+  <div class="note">Я прочитала ваш Integrated Report за 2025 год и последние пресс-релизы. EVA уже ведет 4 рутинных процесса, совет одобрил AI-скоринг, так что вопрос, нужен ли банку AI, уже решен. Следующий шаг я вижу у кредитного эксперта: он сам заполняет заявку и сам готовит дело для кредитного комитета. При этом cost-to-income 62%, а операционная эффективность названа у вас среди приоритетов.</div></div></div>
+<section><h2>Что я посмотрела</h2><ul class="facts"><li>Совет одобрил проекты хранилища риск-данных и AI-скоринга <span class="src">· <a href="https://ir.crystal.ge/wp-content/uploads/2026/05/JSC-MicroBank-Crystal_Integrated-Report_2025.pdf" target="_blank" rel="noopener">Integrated Report 2025, стр. 47</a>, 05.05.2026</span></li><li>Со второй половины 2025 года робот EVA ведет 4 рутинных процесса в кредитных и некредитных операциях <span class="src">· <a href="https://ir.crystal.ge/wp-content/uploads/2026/05/JSC-MicroBank-Crystal_Integrated-Report_2025.pdf" target="_blank" rel="noopener">Integrated Report 2025, стр. 32</a>, 05.05.2026</span></li><li>Первичную заявку заполняет кредитный эксперт после проверки бизнеса и рисков, решение принимает кредитный комитет <span class="src">· <a href="https://ir.crystal.ge/wp-content/uploads/2026/05/JSC-MicroBank-Crystal_Integrated-Report_2025.pdf" target="_blank" rel="noopener">Integrated Report 2025, стр. 118</a>, 05.05.2026</span></li><li>За 2025 год банк выдал больше 675 млн лари и обслужил больше 139 тыс. заемщиков. Cost-to-income 62,36% <span class="src">· <a href="https://ir.crystal.ge/wp-content/uploads/2026/05/JSC-MicroBank-Crystal_Integrated-Report_2025.pdf" target="_blank" rel="noopener">Integrated Report 2025, стр. 6, 19</a>, 05.05.2026</span></li><li>В 2025 году в банке появилась роль Visitor Officer: проверять доход заемщика на месте и ускорить обслуживание <span class="src">· <a href="https://ir.crystal.ge/wp-content/uploads/2026/05/JSC-MicroBank-Crystal_Integrated-Report_2025.pdf" target="_blank" rel="noopener">Integrated Report 2025, стр. 20</a>, 05.05.2026</span></li></ul></section>
+<section><h2>Где AI может снять ручную работу</h2><div class="agents"><article class="agent"><div class="idx">идея 1</div><h3>Помощник кредитного эксперта: черновик заявки и записки на комитет</h3><ol><li>Эксперт загружает фото с визита к клиенту, голосовую заметку и банковские выписки</li><li>AI заполняет черновик заявки и пишет записку для кредитного комитета</li><li>Эксперт видит черновик, где отмечены расхождения в данных, и исправляет ошибки</li><li>Дело попадает на комитет быстрее и всегда в одном формате</li></ol><div class="closes">Снимает: ручное заполнение заявки и записку для комитета по каждому кредиту</div></article><article class="agent"><div class="idx">идея 2</div><h3>Раннее предупреждение после выдачи кредита</h3><ol><li>История платежей и короткие разговоры с клиентом о его бизнесе</li><li>AI замечает признаки, что заемщик может уйти в просрочку</li><li>Филиал получает короткий список клиентов, кому позвонить на этой неделе</li><li>Проблему видно раньше, чем на квартальной проверке</li></ol><div class="closes">Снимает: часть ручного квартального мониторинга у руководителей филиалов и тимлидов</div></article><article class="agent"><div class="idx">идея 3</div><h3>Отчеты для кредиторов: разметка зеленых кредитов и женских бизнесов</h3><ol><li>Описания кредитов и данные по портфелю</li><li>AI размечает зеленые кредиты и бизнесы, которыми руководят женщины, и готовит черновики отчетов по ковенантам и импакту</li><li>Финансовая команда проверяет черновик, а не собирает отчет с нуля</li><li>На отчеты для FMO, ADB и других кредиторов уходит меньше времени</li></ol><div class="closes">Снимает: ручную разметку и сборку отчетов в формате каждого кредитора</div></article></div>
+  <p class="first"><b>С чего начать:</b> Один пилот на 2 недели: записка на комитет по одному типу кредита в одном филиале. От вас 10–20 прошлых заявок без персональных данных, записки к ним и шаблон комитета.</p><p class="notai"><b>Что AI не решит.</b> AI не принимает решение о кредите и не заменяет скоринговую модель. Он готовит бумаги, решают по-прежнему эксперт и комитет.</p></section>
+<section><h2>Как собран разбор</h2><div class="method"><p>Только открытые источники: Integrated Report 2025, пресс-релизы ir.crystal.ge и сайт crystal.ge, проверено 09.11.2026. Внутренних данных у меня нет, поэтому идеи нужно сверить с тем, как процесс устроен на самом деле.</p></div></section>
+<footer>Разбор подготовила <b>Ника Штефан</b> · AI-автоматизации для бизнеса · Telegram <a href="https://t.me/kvazarchik">@kvazarchik</a> · <a href="https://nikashtefan.github.io/ainative.html" target="_blank" rel="noopener">Сайт и кейсы →</a></footer>
+</div></body></html>
