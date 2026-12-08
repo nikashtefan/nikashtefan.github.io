@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Loan application draft · mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Sans+Georgian:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5fa;--card:#fff;--ink:#1c2040;--muted:#5b6080;--line:#e5e3ee;--ultra:#3b4cca;--ultra-soft:#eef0fc;--rose:#d9a5b3;--rose-soft:#fbf1f4;--rose-ink:#9b5468}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,"Noto Sans Georgian",system-ui,sans-serif;font-size:15px;line-height:1.45}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 28px 30px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+h1{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--muted);margin-top:4px;font-size:14px}
+.langs{display:flex;gap:6px;flex:none}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:6px 12px;font-weight:700;font-size:13px}
+.langs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:20px;margin-top:18px;align-items:start}
+h2{font-size:15px;font-weight:800;color:var(--ultra);margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.card h3{font-size:14px;font-weight:800;margin-bottom:8px}
+.note{background:#fffdf3;border:1px solid #ece4c4;border-radius:8px;padding:8px 12px;font-style:italic;font-size:14px;transform:rotate(-.6deg)}
+.note div,.st div{display:flex;justify-content:space-between;gap:12px}
+.st{font-size:14px;font-variant-numeric:tabular-nums}.st div{padding:3px 0;border-bottom:1px solid var(--line)}.st div:last-child{border:0}
+.voice{font-size:14px;color:#33375a}
+#go{width:100%;background:var(--ultra);color:#fff;border:0;border-radius:12px;padding:13px;font-size:16px}
+#go:disabled{opacity:.55;cursor:default}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border:0}
+td:first-child{color:var(--muted);width:34%}td:nth-child(2){font-weight:700}
+td:last-child{width:24%;text-align:right}
+.tag{display:inline-block;background:var(--ultra-soft);color:var(--ultra);font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px}
+.warn{background:var(--rose-soft);border:1px solid var(--rose)}.warn h3{color:var(--rose-ink)}
+.warn li{margin-left:18px;padding:2px 0}
+.memo p+p{margin-top:6px}
+.v{transition:opacity .35s}.hide .v{opacity:0}
+.foot{font-size:14px;font-weight:700;background:var(--ink);color:#fff;border-radius:12px;padding:11px 16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.top{flex-direction:column}td:last-child{text-align:left}}
+</style></head><body><div class="wrap">
+<div class="top"><div><h1 data-t="h1"></h1><p class="sub" data-t="sub"></p></div>
+<div class="langs"><button data-l="ka">ქართული</button><button data-l="ru">Русский</button><button data-l="en">English</button></div></div>
+<div class="grid">
+<div><h2 data-t="in"></h2>
+<div class="card"><h3 data-t="photo"></h3><div class="note"><div><span data-t="n1"></span><b>1 800 ₾</b></div><div><span data-t="n2"></span><b>3 100 ₾</b></div><div><span data-t="n3"></span><b>1 500 ₾</b></div></div></div>
+<div class="card"><h3 data-t="voice"></h3><p class="voice" data-t="vt"></p></div>
+<div class="card"><h3 data-t="stmt"></h3><div class="st"><div><span data-t="s1"></span><b>6 100 ₾</b></div><div><span data-t="s2"></span><b>6 700 ₾</b></div><div><span data-t="s3"></span><b>6 400 ₾</b></div><div><span data-t="s4"></span><b>−1 200 ₾</b></div></div></div>
+<button id="go" data-t="go"></button></div>
+<div id="out" class="hide"><h2 data-t="outh"></h2>
+<div class="card"><h3 data-t="app"></h3><table id="tb"></table></div>
+<div class="card warn v"><h3 data-t="wh"></h3><ol><li data-t="w1"></li><li data-t="w2"></li></ol></div>
+<div class="card memo v"><h3 data-t="mh"></h3><p data-t="m1"></p><p data-t="m2"></p></div>
+<div class="foot v" data-t="foot"></div></div>
+</div></div>
+<script>
+const T={
+en:{h1:"From a client visit to a ready loan application",sub:"Mockup. The client and all numbers are made up",in:"What the loan officer brings from the visit",photo:"📷 Photo of the sales notebook, November",n1:"Cash sales",n2:"Ingredients",n3:"Wages",voice:"🎙 Voice note",vt:"“Bakery, open for four years. The owner wants 15,000 lari for a second oven, for two years. She says sales are about 9,000 a month and rent is 1,000.”",stmt:"🏦 Bank statement",s1:"September, incoming",s2:"October, incoming",s3:"November, incoming",s4:"Rent, every month",go:"Build the draft",outh:"What AI prepares",app:"Application draft",wh:"⚠️ Check with the client",w1:"Sales: the client said 9,000 ₾. Statement and notebook show 8,200 ₾. 800 ₾ is not confirmed.",w2:"Rent: the client said 1,000 ₾, the statement shows 1,200 ₾.",mh:"Memo for the credit committee",m1:"A bakery, 4 years in business, asks for 15,000 ₾ for 24 months to buy a second oven.",m2:"Confirmed sales are 8,200 ₾ a month, expenses 5,800 ₾, so 2,400 ₾ is left. Two figures need checking before the committee.",foot:"The officer checks the draft. The credit committee makes the decision, not AI.",
+r:[["Business","Bakery, 4 years","v"],["Loan","15,000 ₾ for 24 months","v"],["Purpose","Second oven","v"],["Sales per month","8,200 ₾ (6,400 bank + 1,800 cash)","sp"],["Expenses per month","5,800 ₾ (rent, ingredients, wages)","sp"],["Left per month","2,400 ₾","c"]],src:{v:"voice note",sp:"statement + photo",c:"calculated"}},
+ru:{h1:"От визита к клиенту до готовой заявки на кредит",sub:"Макет. Клиент и все цифры выдуманы",in:"Что кредитный эксперт приносит с визита",photo:"📷 Фото тетради продаж, ноябрь",n1:"Продажи за наличные",n2:"Продукты",n3:"Зарплаты",voice:"🎙 Голосовая заметка",vt:"«Пекарня, работает четыре года. Хозяйка просит 15 000 лари на вторую печь, на два года. Говорит, что продажи около 9 000 в месяц, аренда 1 000».",stmt:"🏦 Банковская выписка",s1:"Сентябрь, поступления",s2:"Октябрь, поступления",s3:"Ноябрь, поступления",s4:"Аренда, каждый месяц",go:"Собрать черновик",outh:"Что готовит AI",app:"Черновик заявки",wh:"⚠️ Уточнить у клиента",w1:"Продажи: клиент назвал 9 000 ₾. По выписке и тетради 8 200 ₾. Не подтверждено 800 ₾.",w2:"Аренда: клиент назвал 1 000 ₾, в выписке 1 200 ₾.",mh:"Записка для кредитного комитета",m1:"Пекарня, работает 4 года, просит 15 000 ₾ на 24 месяца на вторую печь.",m2:"Подтвержденные продажи 8 200 ₾ в месяц, расходы 5 800 ₾, остается 2 400 ₾. Две цифры нужно уточнить до комитета.",foot:"Эксперт проверяет черновик. Решение принимает кредитный комитет, не AI.",
+r:[["Бизнес","Пекарня, 4 года","v"],["Кредит","15 000 ₾ на 24 месяца","v"],["Цель","Вторая печь","v"],["Продажи в месяц","8 200 ₾ (6 400 банк + 1 800 наличные)","sp"],["Расходы в месяц","5 800 ₾ (аренда, продукты, зарплаты)","sp"],["Остается в месяц","2 400 ₾","c"]],src:{v:"голосовая",sp:"выписка + фото",c:"расчет"}},
+ka:{h1:"კლიენტთან ვიზიტიდან სესხის მზა განაცხადამდე",sub:"მაკეტი. კლიენტი და ყველა ციფრი გამოგონილია",in:"რა მოაქვს საკრედიტო ექსპერტს ვიზიტიდან",photo:"📷 გაყიდვების რვეულის ფოტო, ნოემბერი",n1:"ნაღდი გაყიდვები",n2:"პროდუქტები",n3:"ხელფასები",voice:"🎙 ხმოვანი ჩანაწერი",vt:"„საცხობი, ოთხი წელია მუშაობს. მფლობელს უნდა 15 000 ლარი მეორე ღუმლისთვის, ორი წლით. ამბობს, რომ გაყიდვები თვეში დაახლოებით 9 000-ია, ქირა კი 1 000.“",stmt:"🏦 საბანკო ამონაწერი",s1:"სექტემბერი, ჩარიცხვები",s2:"ოქტომბერი, ჩარიცხვები",s3:"ნოემბერი, ჩარიცხვები",s4:"ქირა, ყოველთვე",go:"მონახაზის შექმნა",outh:"რას ამზადებს AI",app:"განაცხადის მონახაზი",wh:"⚠️ დასაზუსტებელია კლიენტთან",w1:"გაყიდვები: კლიენტმა თქვა 9 000 ₾. ამონაწერითა და რვეულით 8 200 ₾ ჩანს. 800 ₾ არ დასტურდება.",w2:"ქირა: კლიენტმა თქვა 1 000 ₾, ამონაწერში 1 200 ₾ არის.",mh:"დასკვნა საკრედიტო კომიტეტისთვის",m1:"საცხობი, 4 წელია მუშაობს, ითხოვს 15 000 ₾-ს 24 თვით მეორე ღუმლის საყიდლად.",m2:"დადასტურებული გაყიდვები თვეში 8 200 ₾-ია, ხარჯები 5 800 ₾, რჩება 2 400 ₾. ორი ციფრი კომიტეტამდე უნდა დაზუსტდეს.",foot:"ექსპერტი მონახაზს ამოწმებს. გადაწყვეტილებას საკრედიტო კომიტეტი იღებს და არა AI.",
+r:[["ბიზნესი","საცხობი, 4 წელი","v"],["სესხი","15 000 ₾, 24 თვე","v"],["მიზანი","მეორე ღუმელი","v"],["გაყიდვები თვეში","8 200 ₾ (6 400 ბანკი + 1 800 ნაღდი)","sp"],["ხარჯები თვეში","5 800 ₾ (ქირა, პროდუქტები, ხელფასები)","sp"],["რჩება თვეში","2 400 ₾","c"]],src:{v:"ხმოვანი",sp:"ამონაწერი + ფოტო",c:"გამოთვლა"}}};
+const out=document.getElementById('out'),go=document.getElementById('go'),tb=document.getElementById('tb');
+function lang(l){const t=T[l];document.documentElement.lang=l;
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+const shown=[...tb.querySelectorAll('.v')].map(e=>e.style.opacity);
+tb.innerHTML=t.r.map(r=>`<tr><td>${r[0]}</td><td><span class="v">${r[1]}</span></td><td><span class="v tag">${t.src[r[2]]}</span></td></tr>`).join('');
+tb.querySelectorAll('.v').forEach((e,i)=>{if(shown[i])e.style.opacity=shown[i]});}
+go.onclick=()=>{go.disabled=true;[...out.querySelectorAll('.v')].forEach((e,i)=>setTimeout(()=>{out.querySelectorAll('.v')[i].style.opacity=1},250+i*260));};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>lang(b.dataset.l));
+const q=new URLSearchParams(location.search);lang(T[q.get('l')]?q.get('l'):'en');
+if(q.get('open')){go.disabled=true;out.querySelectorAll('.v').forEach(e=>e.style.opacity=1);}
+</script></body></html>
