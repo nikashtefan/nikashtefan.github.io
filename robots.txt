@@ -1,0 +1,15 @@
+# Сайт открыт для всех поисковиков и AI-ботов (ChatGPT, Claude, Perplexity), чтобы нейросети могли читать и цитировать страницы.
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: YandexBot
+Allow: /
+
+Sitemap: https://nikashtefan.github.io/sitemap.xml

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Только страницы, на которые есть ссылки с главной. Старые офферы (audit, session, bot, workshop, digest, transform) сюда не входят. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://nikashtefan.github.io/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://nikashtefan.github.io/en.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://nikashtefan.github.io/about.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://nikashtefan.github.io/ai-team.html</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://nikashtefan.github.io/content.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://nikashtefan.github.io/models-hub/</loc></url>
+</urlset>

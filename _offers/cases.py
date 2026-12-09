@@ -72,7 +72,13 @@ def duo(name):
     canvas = Image.new("RGB", (W, H), BG)
     for args in DUOS[name]:
         phone(canvas, *args)
+    save_cover(canvas, name)
+
+
+def save_cover(canvas, name):
+    # jpg оставляем как исходник, на страницы идёт webp 800×600: в 4 раза легче, а в карточке шириной 360 px не видно разницы
     canvas.save(ROOT / "img" / f"cover-{name}.jpg", quality=86, optimize=True, progressive=True)
+    canvas.resize((800, 600), Image.LANCZOS).save(ROOT / "img" / f"cover-{name}.webp", "WEBP", quality=82, method=6)
 
 
 def cover(name, fname, crop, inner_bg):
@@ -98,8 +104,7 @@ def cover(name, fname, crop, inner_bg):
     canvas.paste(win, (WIN_X, WIN_Y), mask)
     if name in PHONES:
         phone(canvas, *PHONES[name])
-    out = ROOT / "img" / f"cover-{name}.jpg"
-    canvas.save(out, quality=86, optimize=True, progressive=True)
+    save_cover(canvas, name)
 
 
 CASES = [  # (обложка, кто, тег, продукт, проблема, что сделала, было, стало, ссылка)
@@ -145,14 +150,14 @@ CSS = """<style>
 .kc img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-bottom:2px solid var(--ink)}
 .kc-b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .kc-t{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.kc-who{font-family:"Oswald",sans-serif;font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;background:var(--ink);color:#fff}
+.kc-who{font-family:"Oswald","Oswald Fallback",sans-serif;font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;background:var(--ink);color:#fff}
 .kc-who.own{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.kc h3{font-family:"Unbounded",sans-serif;font-weight:700;font-size:18px;line-height:1.22;text-transform:lowercase;margin:2px 0 0;min-height:3.66em}
+.kc h3{font-family:"Unbounded","Unbounded Fallback",sans-serif;font-weight:700;font-size:18px;line-height:1.22;text-transform:lowercase;margin:2px 0 0;min-height:3.66em}
 .kc .kc-pr{font-weight:600;min-height:5.8em}
-.kc-go{font-family:"Oswald",sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);text-decoration:none}
+.kc-go{font-family:"Oswald","Oswald Fallback",sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);text-decoration:none}
 .kc p{margin:0;font-size:14.5px;line-height:1.45}
 .kc-ba{margin-top:auto;padding-top:12px;border-top:1.5px solid var(--line);display:grid;gap:6px;font-size:14px;line-height:1.35}
-.kc-ba span{font-family:"Oswald",sans-serif;font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-right:6px}
+.kc-ba span{font-family:"Oswald","Oswald Fallback",sans-serif;font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-right:6px}
 .kc-ba .was{opacity:.65}
 .kc-ba .now{color:var(--red);font-weight:600}
 .kc-cta{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
@@ -163,12 +168,12 @@ CSS = """<style>
 def ver(c):
     # GitHub Pages кэширует картинки на 10 минут: без версии в ссылке браузер показывает старую обложку
     import hashlib
-    return hashlib.md5((ROOT / "img" / f"cover-{c}.jpg").read_bytes()).hexdigest()[:8]
+    return hashlib.md5((ROOT / "img" / f"cover-{c}.webp").read_bytes()).hexdigest()[:8]
 
 
 def section():
     cards = "".join(
-        f'<article class="kc cs"><img src="img/cover-{c}.jpg?v={ver(c)}" alt="" loading="lazy" width="1200" height="900">'
+        f'<article class="kc cs"><img src="img/cover-{c}.webp?v={ver(c)}" alt="" loading="lazy" width="1200" height="900">'
         f'<div class="kc-b"><div class="kc-t"><span class="kc-who{"" if who.startswith("клиент") else " own"}">{who}</span><span class="term">{tag}</span></div>'
         f'<h3>{prod}</h3><p class="kc-pr">{prob}</p><p>{what}</p>'
         + (f'<a class="kc-go" href="{link}" target="_blank" rel="noopener">посмотреть вживую →</a>' if link else "") +
