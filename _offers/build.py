@@ -1203,12 +1203,21 @@ def render(slug, o):
 # Когда Ника одобрила — переносим оффер из DRAFTS в OFFERS.
 DRAFTS = {}
 
+# Страницы, спрятанные от поиска: открываются по прямой ссылке, но в Google и нейросети не попадают.
+# audit — старые цены 39 900 / 120 000 ₽ (Ника 09.12.2026: «спрятать»).
+NOINDEX = {"audit"}
+
+
+def noindex(html):
+    return html.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<meta name="robots" content="noindex">', 1)
+
 
 if __name__ == "__main__":
     for slug, offer in OFFERS.items():
-        (ROOT / f"{slug}.html").write_text(typo(render(slug, offer)), encoding="utf-8")
+        html = typo(render(slug, offer))
+        (ROOT / f"{slug}.html").write_text(noindex(html) if slug in NOINDEX else html, encoding="utf-8")
         print("written", slug + ".html")
     for slug, offer in DRAFTS.items():
-        html = typo(render(slug, offer)).replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<meta name="robots" content="noindex">', 1)
+        html = noindex(typo(render(slug, offer)))
         (ROOT / f"{slug}-preprod.html").write_text(html, encoding="utf-8")
         print("written draft", slug + "-preprod.html")
