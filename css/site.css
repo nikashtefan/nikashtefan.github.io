@@ -1,7 +1,7 @@
   /* Запасные шрифты под размер фирменных: пока Unbounded/Inter/Oswald грузятся, текст уже виден
-     и после подмены почти не прыгает (CLS). Ширина подобрана замером против Arial 09.12.2026.
+     и после подмены почти не прыгает (CLS). Ширина подобрана замером против Arial 09.12.2026 (Unbounded — под вес 900 заголовка, он двигает больше всего).
      Только буквы и пунктуация: стрелки и галочки берутся из системного шрифта, как раньше. */
-  @font-face{font-family:"Unbounded Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:100 900;size-adjust:132%;unicode-range:U+0000-024F,U+0400-04FF,U+2000-206F,U+20BD}
+  @font-face{font-family:"Unbounded Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:100 900;size-adjust:135%;unicode-range:U+0000-024F,U+0400-04FF,U+2000-206F,U+20BD}
   @font-face{font-family:"Inter Fallback";src:local("Arial"),local("ArialMT");font-weight:100 500;size-adjust:107%;unicode-range:U+0000-024F,U+0400-04FF,U+2000-206F,U+20BD}
   @font-face{font-family:"Inter Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 900;size-adjust:101%;unicode-range:U+0000-024F,U+0400-04FF,U+2000-206F,U+20BD}
   @font-face{font-family:"Oswald Fallback";src:local("Arial"),local("ArialMT");font-weight:100 500;size-adjust:86%;unicode-range:U+0000-024F,U+0400-04FF,U+2000-206F,U+20BD}
