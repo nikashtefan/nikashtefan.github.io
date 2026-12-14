@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Пример: черновик КП после выезда инженера</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5fa;--card:#fff;--ink:#1c2040;--muted:#5b6080;--line:#e5e3ee;--ultra:#3b4cca;--ultra-soft:#eef0fc;--rose:#d9a5b3;--rose-soft:#fbf1f4;--rose-ink:#9b5468}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 32px 40px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}
+h1{font-size:32px;line-height:1.15;font-weight:800;margin-top:6px}
+.sub{color:var(--muted);margin-top:6px}
+.flow{display:grid;grid-template-columns:1fr 40px 1.45fr;gap:0;margin-top:22px;align-items:start}
+.arrow{align-self:center;text-align:center;font-size:28px;color:var(--ultra);font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.card h2{font-size:17px;font-weight:800}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.tag.ai{background:var(--rose-soft);color:var(--rose-ink)}
+.tag.tpl{background:#eceef3;color:var(--muted)}
+.notes{margin-top:12px;font-size:14.5px;background:#fffdf6;border:1px dashed #e2d6a8;border-radius:12px;padding:14px 16px;white-space:pre-line}
+.notes mark{background:var(--rose-soft);color:inherit;border-radius:4px;padding:0 2px}
+.photo{margin-top:10px;font-size:13px;color:var(--muted)}
+.kp h3{font-size:13px;font-weight:800;text-transform:uppercase;color:var(--muted);margin-top:16px;letter-spacing:.02em}
+.kp h3:first-of-type{margin-top:12px}
+.kp p{margin-top:4px}
+.f{background:var(--rose-soft);border-bottom:2px solid var(--rose);border-radius:4px;padding:0 3px}
+.fixed{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:700}
+td.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:800;border-bottom:none}
+.qs{margin-top:6px;background:var(--ultra-soft);border-radius:10px;padding:10px 14px}
+.qs li{margin-left:18px}
+.edit{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmd{font-size:15px;font-weight:700;background:var(--ultra);color:#fff;border-radius:12px;padding:12px 16px;margin-top:10px}
+.old{text-decoration:line-through;color:var(--muted)}
+.legend{margin-top:16px;font-size:13.5px;color:var(--muted)}
+.legend span{margin-right:18px}
+@media (max-width:900px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);padding:6px 0}.edit{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="eyebrow">Пример на выдуманных данных</div>
+<h1>Черновик КП после выезда инженера</h1>
+<p class="sub">Линия фасовки творога, молочный завод (вымышленный). Модели и цены условные: здесь важна механика, а не цифры.</p>
+
+<div class="flow">
+  <div class="card">
+    <h2>1. Заметки инженера после выезда</h2>
+    <div class="notes">Молочка, Гродненская обл., цех №2.
+Продукт: <mark>творог 9%, стаканчик 200 г</mark>.
+Сейчас фасуют вручную, <mark>~15 шт/мин</mark>, хотят <mark>40 шт/мин</mark>.
+Укупорка: <mark>запайка фольгой + пластиковая крышка</mark>.
+На крышку <mark>дата и партия</mark>.
+Место под линию <mark>8 × 3 м</mark>, пол плитка, трап есть.
+Мойка: водой, нужна <mark>нержавейка</mark>.
+Питание <mark>380 В</mark>, сжатый воздух есть.
+Запуск хотят <mark>до мая</mark>.
+Бюджет не назвали.</div>
+    <p class="photo">+ 6 фото цеха и ТЗ клиента (PDF, 2 стр.)</p>
+  </div>
+  <div class="arrow">→</div>
+  <div class="card kp">
+    <h2>2. Черновик КП по шаблону компании <span class="tag ai">из заметок</span><span class="tag tpl">из шаблона, AI не меняет</span></h2>
+    <h3>Задача клиента</h3>
+    <p>Автоматизировать фасовку: <span class="f">творог 9% в стаканчик 200 г</span>, с <span class="f">15</span> до <span class="f">40 шт/мин</span>, укупорка <span class="f">фольга + пластиковая крышка</span>, маркировка <span class="f">дата и партия</span>.</p>
+    <h3>Состав линии</h3>
+    <table>
+      <tr><th>Позиция</th><th>Кол-во</th><th class="n">Цена, €</th></tr>
+      <tr><td><span class="f">Автомат фасовки и запайки стаканчиков, 4 ручья, до 48 шт/мин</span></td><td>1</td><td class="n">68 000</td></tr>
+      <tr><td><span class="f">Дозатор поршневой для вязких продуктов</span></td><td>1</td><td class="n">9 500</td></tr>
+      <tr><td><span class="f">Модуль надевания пластиковой крышки</span></td><td>1</td><td class="n">7 200</td></tr>
+      <tr><td><span class="f">Термотрансферный датировщик</span></td><td>1</td><td class="n">4 300</td></tr>
+      <tr><td><span class="f">Исполнение из нержавеющей стали AISI 304, мойка водой</span></td><td>—</td><td class="n">включено</td></tr>
+      <tr class="tot"><td>Итого оборудование</td><td></td><td class="n">89 000</td></tr>
+    </table>
+    <h3>Параметры</h3>
+    <p>Габарит линии <span class="f">7,4 × 2,6 м</span> (место клиента 8 × 3 м). Питание <span class="f">380 В</span>, сжатый воздух 6 бар.</p>
+    <h3>Сроки и монтаж</h3>
+    <p class="fixed">Поставка 12–14 недель после предоплаты. Монтаж и пусконаладка — 5 рабочих дней, обучение персонала включено.</p>
+    <p>Запуск к сроку клиента (<span class="f">до мая</span>): успеваем при оплате до конца января.</p>
+    <h3>Условия</h3>
+    <p class="fixed">Предоплата 50%, 40% перед отгрузкой, 10% после пусконаладки. Гарантия 12 месяцев. КП действительно 30 дней.</p>
+    <h3>Вопросы клиенту (AI не нашел в заметках)</h3>
+    <ul class="qs"><li>Бюджет и нужна ли рассрочка или лизинг</li><li>Высота и диаметр стаканчика: подбор оснастки</li><li>Нужна ли укладка в гофрокороб в конце линии</li></ul>
+  </div>
+</div>
+
+<div class="edit">
+  <div class="card">
+    <h2>3. Инженер правит одной фразой</h2>
+    <div class="cmd">«Дозатор замени на шнековый, творог зернистый»</div>
+  </div>
+  <div class="card">
+    <h2>Меняется только эта строка, остальное КП на месте</h2>
+    <table>
+      <tr><td><span class="old">Дозатор поршневой для вязких продуктов</span></td><td class="n"><span class="old">9 500</span></td></tr>
+      <tr><td><span class="f">Дозатор шнековый для зернистых продуктов</span></td><td class="n">11 800</td></tr>
+      <tr class="tot"><td>Итого оборудование</td><td class="n">91 300</td></tr>
+    </table>
+  </div>
+</div>
+<p class="legend"><span><span class="f">так</span> — заполнено из заметок</span><span class="fixed">серым — текст шаблона компании, AI его не трогает</span></p>
+</div></body></html>
