@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>АлтынАрна Geosynthetics: где AI может снять ручную работу</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5fa; --card:#ffffff; --ink:#1c2040; --muted:#5b6080; --line:#e5e3ee;
+  --ultra:#3b4cca; --ultra-soft:#eef0fc; --rose:#d9a5b3; --rose-soft:#fbf1f4; --rose-ink:#9b5468;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.5;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 40px 0}
+.eyebrow{display:flex;justify-content:space-between;gap:16px;font-size:13px;font-weight:600;color:var(--muted);
+  letter-spacing:.02em;text-transform:uppercase;margin-bottom:14px}
+.eyebrow b{color:var(--ultra)}
+h1{font-size:40px;line-height:1.12;font-weight:800;letter-spacing:-.02em;max-width:1100px}
+h1 .co{color:var(--ultra)}
+.sub{margin-top:10px;color:var(--muted);font-size:16px}
+.hero{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;
+  background:var(--ultra);color:#fff;border-radius:20px;padding:26px 32px}
+.hero .n{font-size:96px;line-height:.95;font-weight:800;letter-spacing:-.04em}
+.hero .t{font-size:24px;line-height:1.25;font-weight:700}
+.hero .b{margin-top:6px;font-size:14px;opacity:.8}
+.hero .note{margin-top:10px;font-size:15px;line-height:1.45;padding-left:12px;border-left:3px solid var(--rose)}
+.pains{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;display:flex;flex-direction:column}
+.pain .head{display:flex;align-items:baseline;gap:8px}
+.pain .big{font-size:40px;font-weight:800;color:var(--ultra);letter-spacing:-.03em;line-height:1}
+.pain .small{font-size:14px;color:var(--muted);font-weight:600}
+.pain .rank{margin-left:auto;font-size:12px;font-weight:700;color:var(--rose-ink);background:var(--rose-soft);border-radius:99px;padding:3px 9px}
+.pain h3{margin-top:10px;font-size:17px;line-height:1.3;font-weight:700;min-height:44px}
+.pain .note{margin-top:6px;font-size:13px;color:var(--rose-ink);font-weight:600}
+.q{margin-top:12px;font-size:14.5px;line-height:1.45;color:#33375a;background:var(--rose-soft);border-left:3px solid var(--rose);
+  border-radius:0 10px 10px 0;padding:9px 12px;overflow-wrap:anywhere}
+.q::before{content:"«"}.q::after{content:"»"}
+.more{margin-top:14px;font-size:14px;color:var(--muted)}
+section{margin-top:52px}
+h2{font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.lead{margin-top:10px;color:var(--muted);max-width:820px}
+.agents{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.agent{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ultra);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.agent h3{font-size:18px;font-weight:800;line-height:1.3}
+.agent ol{list-style:none;margin-top:12px;flex:1}
+.agent li{position:relative;padding:0 0 10px 22px;font-size:15px;line-height:1.4}
+.agent li::before{content:"";position:absolute;left:4px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--ultra)}
+.agent li:not(:last-child)::after{content:"";position:absolute;left:7.5px;top:17px;bottom:-1px;width:1px;background:var(--rose)}
+.agent li:first-child{font-weight:700}
+.closes{margin-top:8px;font-size:13px;font-weight:600;color:var(--ultra);background:var(--ultra-soft);border-radius:10px;padding:8px 10px}
+.notai{margin-top:16px;font-size:14.5px;color:var(--muted);padding:12px 16px;border:1px dashed var(--rose);border-radius:12px;background:#fff}
+.notai b{color:var(--ink)}
+.method{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:16px}
+.method p{font-size:14.5px;color:#3f4363}
+.method p+p{margin-top:8px}
+.method .open{margin-top:12px;font-weight:700;color:var(--ink)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 36px;font-size:15px;color:var(--muted)}
+footer b{color:var(--ink)}
+footer a{color:var(--ultra);font-weight:700;text-decoration:none}
+@media (max-width:980px){
+  .pains,.agents{grid-template-columns:1fr}
+  .pain h3{min-height:0}
+}
+@media (max-width:640px){
+  .wrap{padding:22px 16px 0}
+  .eyebrow{flex-direction:column;gap:2px;font-size:12px}
+  h1{font-size:27px}
+  .sub{font-size:14px}
+  .hero{grid-template-columns:1fr;gap:6px;padding:20px;border-radius:16px}
+  .hero .n{font-size:64px}
+  .hero .t{font-size:19px}
+  h2{font-size:23px}
+  section{margin-top:40px}
+  .pain,.agent,.method{padding:16px}
+}
+
+.facts{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+.facts li{margin:0 0 8px 18px;font-size:15.5px} .facts .src{color:var(--muted);font-size:13px} .facts a{color:var(--ultra)}
+.idx{font-size:12px;font-weight:700;color:var(--rose-ink);text-transform:uppercase;margin-bottom:6px}
+.first{margin-top:16px;background:var(--ultra-soft);border-radius:14px;padding:14px 18px;font-size:15px}
+</style><script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110258557', 'ym');
+ym(110258557, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script></head><body><div class="wrap">
+<header>
+  <div class="eyebrow"><span>Разбор компании</span><span><b>АлтынАрна Geosynthetics</b> · декабрь 2026</span></div>
+  <h1>АлтынАрна Geosynthetics: где AI может снять ручную работу</h1>
+  <p class="sub">Дмитрий Пальчиков, совладелец</p>
+</header>
+<div class="hero" style="grid-template-columns:1fr"><div><div class="t">Расчет геомембраны под объект можно готовить за минуты</div>
+  <div class="note">Я посмотрела сайт АлтынАрна: вы обещаете посчитать марку, толщину и объем до заказа, на каждом товаре кнопка «Заказать», а заявки идут через сайт и WhatsApp. Объекты бывают на миллионы м2, например Аксу — 2 541 510 м2, так что скорость и точность расчета решают, кто получит заказ.</div></div></div>
+<section><h2>Что я посмотрела</h2><ul class="facts"><li>«Перед заказом мы считаем: какая геомембрана подходит именно вашему объекту; какая толщина и тип поверхности нужны в вашем случае; сколько материала реально потребуется» <span class="src">· <a href="https://altynarna.kz/news/%D0%9A%D0%B0%D0%BA%20%D0%B2%D1%8B%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D0%BC%D0%B1%D1%80%D0%B0%D0%BD%D1%83" target="_blank" rel="noopener">altynarna.kz, Новости «Как выбрать геомембрану»</a>, 18.11.2026</span></li><li>В проектах закладывают 10–15% запаса; для объекта в 500 000 м² это 50–75 тысяч м² геомембраны <span class="src">· <a href="https://altynarna.kz/news/%D0%9D%D0%B5%20%D0%BF%D0%BE%D0%BA%D1%83%D0%BF%D0%B0%D0%B9%D1%82%D0%B5%20%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D0%BC%D0%B1%D1%80%D0%B0%D0%BD%D1%83%20%C2%AB%D1%81%20%D0%B7%D0%B0%D0%BF%D0%B0%D1%81%D0%BE%D0%BC%C2%BB" target="_blank" rel="noopener">altynarna.kz, Новости «Не покупайте геомембрану с запасом»</a>, 12.11.2026</span></li><li>Геомембрана LLDPE / HDPE толщиной 0,5; 1,0; 1,5 и 2,0 мм с кнопкой «Заказать» в каталоге <span class="src">· <a href="https://altynarna.kz/produkciya/gladkaya-geomembrana" target="_blank" rel="noopener">altynarna.kz, Гладкая геомембрана</a>, 22.12.2026</span></li><li>С 2015 года выпускает геосинтетику; командой смонтировано свыше 13 970 000 м2 геомембраны <span class="src">· <a href="https://altynarna.kz/o-kompanii" target="_blank" rel="noopener">altynarna.kz, О компании</a>, 22.12.2026</span></li><li>Проект Аксу, 2017–2020: 2 541 510 м2 <span class="src">· <a href="https://altynarna.kz/" target="_blank" rel="noopener">altynarna.kz, Главная, Наши проекты</a>, 22.12.2026</span></li></ul></section>
+<section><h2>Где AI может снять ручную работу</h2><div class="agents"><article class="agent"><div class="idx">идея 1</div><h3>Расчет и КП по заявке за минуты</h3><ol><li>Заявка: тип объекта, площадь, откосы, среда, сроки</li><li>AI предлагает марку, толщину и тип поверхности по вашим правилам, считает объем с раскладкой и цену по прайсу</li><li>Менеджер получает черновик расчета и КП</li><li>Клиент получает понятный расчет в тот же день</li></ol><div class="closes">Снимает: ручной расчет объема и сборку КП</div></article><article class="agent"><div class="idx">идея 2</div><h3>Разбор тендерной документации</h3><ol><li>ТЗ или проект от подрядчика или ГОКа</li><li>AI вытаскивает площади, требования к материалу и сроки</li><li>Менеджер видит сводку и риски на одной странице</li><li>Быстрее решение, участвовать или нет</li></ol><div class="closes">Снимает: похоже, ручное чтение длинной документации</div></article><article class="agent"><div class="idx">идея 3</div><h3>Ответы на частые вопросы в WhatsApp</h3><ol><li>Вопрос клиента про толщину, сроки, доставку</li><li>AI отвечает по каталогу и сертификатам, собирает данные объекта</li><li>Менеджер получает готовую заявку</li><li>Меньше потерянных обращений вечером и в выходные</li></ol><div class="closes">Снимает: первичные переписки с клиентами</div></article></div>
+  <p class="first"><b>С чего начать:</b> Неделя на один процесс: расчет и КП по заявке. Пришлите 3–5 прошлых заявок с КП, за 2 дня соберу КП ассистентом для сравнения</p><p class="notai"><b>Что AI не решит.</b> AI не заменит инженера на сложном объекте и не проверит основание на месте. Финальную толщину и раскладку утверждает ваш специалист.</p></section>
+<section><h2>Как собран разбор</h2><div class="method"><p>Сайт altynarna.kz: главная, каталог, о компании, новости. Внутренних данных нет.</p></div></section>
+<footer>Разбор подготовила <b>Ника Штефан</b> · AI-автоматизации для бизнеса · Telegram <a href="https://t.me/kvazarchik">@kvazarchik</a> · <a href="https://nikashtefan.github.io/ainative.html" target="_blank" rel="noopener">Сайт и кейсы →</a></footer>
+</div></body></html>
