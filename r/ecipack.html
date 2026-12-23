@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ECI Packaging: где AI может снять ручную работу</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5fa; --card:#ffffff; --ink:#1c2040; --muted:#5b6080; --line:#e5e3ee;
+  --ultra:#3b4cca; --ultra-soft:#eef0fc; --rose:#d9a5b3; --rose-soft:#fbf1f4; --rose-ink:#9b5468;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.5;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 40px 0}
+.eyebrow{display:flex;justify-content:space-between;gap:16px;font-size:13px;font-weight:600;color:var(--muted);
+  letter-spacing:.02em;text-transform:uppercase;margin-bottom:14px}
+.eyebrow b{color:var(--ultra)}
+h1{font-size:40px;line-height:1.12;font-weight:800;letter-spacing:-.02em;max-width:1100px}
+h1 .co{color:var(--ultra)}
+.sub{margin-top:10px;color:var(--muted);font-size:16px}
+.hero{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;
+  background:var(--ultra);color:#fff;border-radius:20px;padding:26px 32px}
+.hero .n{font-size:96px;line-height:.95;font-weight:800;letter-spacing:-.04em}
+.hero .t{font-size:24px;line-height:1.25;font-weight:700}
+.hero .b{margin-top:6px;font-size:14px;opacity:.8}
+.hero .note{margin-top:10px;font-size:15px;line-height:1.45;padding-left:12px;border-left:3px solid var(--rose)}
+.pains{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;display:flex;flex-direction:column}
+.pain .head{display:flex;align-items:baseline;gap:8px}
+.pain .big{font-size:40px;font-weight:800;color:var(--ultra);letter-spacing:-.03em;line-height:1}
+.pain .small{font-size:14px;color:var(--muted);font-weight:600}
+.pain .rank{margin-left:auto;font-size:12px;font-weight:700;color:var(--rose-ink);background:var(--rose-soft);border-radius:99px;padding:3px 9px}
+.pain h3{margin-top:10px;font-size:17px;line-height:1.3;font-weight:700;min-height:44px}
+.pain .note{margin-top:6px;font-size:13px;color:var(--rose-ink);font-weight:600}
+.q{margin-top:12px;font-size:14.5px;line-height:1.45;color:#33375a;background:var(--rose-soft);border-left:3px solid var(--rose);
+  border-radius:0 10px 10px 0;padding:9px 12px;overflow-wrap:anywhere}
+.q::before{content:"«"}.q::after{content:"»"}
+.more{margin-top:14px;font-size:14px;color:var(--muted)}
+section{margin-top:52px}
+h2{font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.lead{margin-top:10px;color:var(--muted);max-width:820px}
+.agents{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.agent{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ultra);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.agent h3{font-size:18px;font-weight:800;line-height:1.3}
+.agent ol{list-style:none;margin-top:12px;flex:1}
+.agent li{position:relative;padding:0 0 10px 22px;font-size:15px;line-height:1.4}
+.agent li::before{content:"";position:absolute;left:4px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--ultra)}
+.agent li:not(:last-child)::after{content:"";position:absolute;left:7.5px;top:17px;bottom:-1px;width:1px;background:var(--rose)}
+.agent li:first-child{font-weight:700}
+.closes{margin-top:8px;font-size:13px;font-weight:600;color:var(--ultra);background:var(--ultra-soft);border-radius:10px;padding:8px 10px}
+.notai{margin-top:16px;font-size:14.5px;color:var(--muted);padding:12px 16px;border:1px dashed var(--rose);border-radius:12px;background:#fff}
+.notai b{color:var(--ink)}
+.method{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-top:16px}
+.method p{font-size:14.5px;color:#3f4363}
+.method p+p{margin-top:8px}
+.method .open{margin-top:12px;font-weight:700;color:var(--ink)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 36px;font-size:15px;color:var(--muted)}
+footer b{color:var(--ink)}
+footer a{color:var(--ultra);font-weight:700;text-decoration:none}
+@media (max-width:980px){
+  .pains,.agents{grid-template-columns:1fr}
+  .pain h3{min-height:0}
+}
+@media (max-width:640px){
+  .wrap{padding:22px 16px 0}
+  .eyebrow{flex-direction:column;gap:2px;font-size:12px}
+  h1{font-size:27px}
+  .sub{font-size:14px}
+  .hero{grid-template-columns:1fr;gap:6px;padding:20px;border-radius:16px}
+  .hero .n{font-size:64px}
+  .hero .t{font-size:19px}
+  h2{font-size:23px}
+  section{margin-top:40px}
+  .pain,.agent,.method{padding:16px}
+}
+
+.facts{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+.facts li{margin:0 0 8px 18px;font-size:15.5px} .facts .src{color:var(--muted);font-size:13px} .facts a{color:var(--ultra)}
+.idx{font-size:12px;font-weight:700;color:var(--rose-ink);text-transform:uppercase;margin-bottom:6px}
+.first{margin-top:16px;background:var(--ultra-soft);border-radius:14px;padding:14px 18px;font-size:15px}
+</style><script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110258557', 'ym');
+ym(110258557, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script></head><body><div class="wrap">
+<header>
+  <div class="eyebrow"><span>Разбор компании</span><span><b>ECI Packaging</b> · декабрь 2026</span></div>
+  <h1>ECI Packaging: где AI может снять ручную работу</h1>
+  <p class="sub">Дмитрий Галсанов, директор по продажам картонажного оборудования</p>
+</header>
+<div class="hero" style="grid-template-columns:1fr"><div><div class="t">Черновик КП по URS клиента за пару минут, менеджеру остается проверить и уточнить детали у завода</div>
+  <div class="note">Я посмотрела сайт ECI Packaging: с 1993 года компания поставляет упаковочное и технологическое оборудование в СНГ и просит клиентов присылать URS или описание задачи. Похоже, каждый такой запрос менеджеры разбирают вручную вместе с заводом-производителем, и на этом этапе AI может вернуть больше всего часов.</div></div></div>
+<section><h2>Что я посмотрела</h2><ul class="facts"><li>«Please send us URS or describe your tasks» — так заканчивается раздел о машинах вторичной упаковки для фармы <span class="src">· <a href="https://ecipack.com/pharma/oborudovanie/Secondary_packaging" target="_blank" rel="noopener">сайт ECI, Pharma → Secondary packaging</a>, 23.12.2026</span></li><li>«As soon as you have worked out the technical requirements, don’t hesitate to send it to our sales managers, who will process it in close cooperation with manufacturer’s specialists», на странице есть Inquiry Form <span class="src">· <a href="https://ecipack.com/sales" target="_blank" rel="noopener">сайт ECI, раздел Sales</a>, 23.12.2026</span></li><li>«On your request we support you in the validation of your new pharmaceutical equipment and provide all required validation documents from Design Qualification (DQ) to Operation Qualification (OQ)» <span class="src">· <a href="https://ecipack.com/sales" target="_blank" rel="noopener">сайт ECI, раздел Sales</a>, 23.12.2026</span></li><li>«ECI Packaging Limited has been working in the packaging equipment in CIS market since 1993», там же: «over 3500 projects completed» <span class="src">· <a href="https://ecipack.com/food" target="_blank" rel="noopener">сайт ECI, раздел Food</a>, 23.12.2026</span></li><li>Romaco указывает ECI Packaging Limited (Incl CIS states) своим локальным контактом с офисом в Москве, Yauza Tower, ул. Радио 24 <span class="src">· <a href="https://www.romaco.com/contact/local-contacts" target="_blank" rel="noopener">сайт Romaco, Local contacts</a>, 23.12.2026</span></li></ul></section>
+<section><h2>Где AI может снять ручную работу</h2><div class="agents"><article class="agent"><div class="idx">идея 1</div><h3>Черновик КП по входящему URS</h3><ol><li>Приходит URS или письмо клиента: продукт, производительность, формат упаковки</li><li>AI сверяет требования с линейками брендов ECI (Romaco, Volpak, Betti и другие), подбирает 1–2 подходящие машины и собирает черновик КП</li><li>Менеджер получает черновик КП и список вопросов, которые надо уточнить у клиента или завода</li><li>Первый ответ клиенту уходит в день заявки, менеджер тратит время только на проверку</li></ol><div class="closes">Снимает: ручной разбор URS и сбор первого КП</div></article><article class="agent"><div class="idx">идея 2</div><h3>Сверка URS с техпредложением завода</h3><ol><li>На входе URS клиента и техпредложение производителя</li><li>AI проходит по каждому пункту URS и отмечает, что закрыто, что нет и где формулировки расходятся</li><li>Менеджер видит таблицу соответствия перед отправкой клиенту</li><li>Меньше кругов переписки с клиентом и заводом и меньше сюрпризов на FAT</li></ol><div class="closes">Снимает: построчную сверку требований вручную</div></article><article class="agent"><div class="idx">идея 3</div><h3>Черновики валидационных документов DQ–OQ</h3><ol><li>На входе спецификации машины, URS и шаблоны документов</li><li>AI заполняет черновики DQ, IQ и OQ под конкретный проект</li><li>Инженер получает почти готовый комплект и проверяет его</li><li>Комплект документов для фармклиента собирается быстрее</li></ol><div class="closes">Снимает: перенос данных из спецификаций в документы валидации</div></article></div>
+  <p class="first"><b>С чего начать:</b> Одна задача на 1 неделю: пришлите 3–5 прошлых заявок (URS или письма клиентов) и КП, которые по ним ушли. За 2 дня соберу КП ассистентом для сравнения, дальше решаем по результату</p><p class="notai"><b>Что AI не решит.</b> AI не решит, справится ли машина с конкретным продуктом, и не договорится с заводом о цене и сроках. Конфигурацию и цену в КП всегда проверяет менеджер или инженер.</p></section>
+<section><h2>Как собран разбор</h2><div class="method"><p>Разбор сделан по открытым источникам: сайт ecipack.com (разделы Sales, About, Food, Pharma) и страница локальных контактов Romaco. Внутренних данных компании нет.</p></div></section>
+<footer>Разбор подготовила <b>Ника Штефан</b> · AI-автоматизации для бизнеса · Telegram <a href="https://t.me/kvazarchik">@kvazarchik</a> · <a href="https://nikashtefan.github.io/ainative.html" target="_blank" rel="noopener">Сайт и кейсы →</a></footer>
+</div></body></html>
